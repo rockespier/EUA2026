@@ -18,8 +18,9 @@ No dejar secciones vacías: si algo no aplica, escribir "N/A" y por qué.
 
 ## Propósito
 
-<Qué problema de negocio resuelve, en 2-4 líneas. Ej: "Calcula y persiste el total de una
-venta aplicando impuestos por país y descuentos de promoción vigente."-->
+Devuelve las ventas de un año agrupadas por país y mes para Reportes > Ventas por Países
+(vista mensual), filtrables por país, mes y promotor. Según `@pTipoReporte` devuelve el
+importe vendido o la cantidad de ventas.
 
 ## Parámetros
 
@@ -39,6 +40,11 @@ venta aplicando impuestos por país y descuentos de promoción vigente."-->
 
 ## Lógica de negocio relevante
 
+- Solo ventas vigentes (`ventaEstadoId = 'V'`), por año/mes de `ventaCreadoFecha` y país de la agencia.
+- `@pTipoReporte = 1` (Importe): suma `ventaImporteVenta` (importe vendido), igual que el Dashboard
+  (`Grafico_ObtenerNuevo`, opción 6 "VENTAS POR PAIS"). Hasta #131 sumaba `ventaProductoImporte`
+  (precio de lista) y por eso no coincidía con el Dashboard.
+- `@pTipoReporte = 2` (Cantidad): cuenta ventas (`count(ventaid)`).
 - Reglas de validación aplicadas (qué rechaza y con qué código/mensaje de error).
 - Cálculos o transformaciones no obvias (redondeos, impuestos, tipos de cambio).
 - Efectos secundarios (inserta en tabla de auditoría, dispara triggers, envía a cola, etc.).
@@ -72,4 +78,5 @@ venta aplicando impuestos por país y descuentos de promoción vigente."-->
 | Fecha | Autor | Cambio |
 |---|---|---|
 | `2026-09-07` | `script (New-ProcedureDocs.ps1)` | Documentación inicial |
+| `2026-12-02` | `#131 (RT-121)` | Modo Importe suma `ventaImporteVenta` en lugar de `ventaProductoImporte` (script `documentacion/sql/2026-12-02_ventas_pais_importe_venta.sql`) |
 

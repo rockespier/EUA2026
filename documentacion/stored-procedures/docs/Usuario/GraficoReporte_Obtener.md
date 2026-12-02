@@ -39,6 +39,9 @@ venta aplicando impuestos por país y descuentos de promoción vigente."-->
 
 ## Lógica de negocio relevante
 
+- `@pGRAFICO_Opcion = 1` y `2` (ventas acumuladas por mes / por agencia del promotor): suman
+  `ventaImporteVenta` (importe vendido), igual que el Dashboard (`Grafico_ObtenerNuevo`). Hasta #133 sumaban
+  `ventaProductoImporte` (precio de lista); la columna temporal conserva el alias `ventaProductoImporte`.
 - Reglas de validación aplicadas (qué rechaza y con qué código/mensaje de error).
 - Cálculos o transformaciones no obvias (redondeos, impuestos, tipos de cambio).
 - Efectos secundarios (inserta en tabla de auditoría, dispara triggers, envía a cola, etc.).
@@ -72,4 +75,5 @@ venta aplicando impuestos por país y descuentos de promoción vigente."-->
 | Fecha | Autor | Cambio |
 |---|---|---|
 | `2026-09-07` | `script (New-ProcedureDocs.ps1)` | Documentación inicial |
+| `2026-12-02` | `#133` | Opciones 1 y 2 suman `ventaImporteVenta` en lugar de `ventaProductoImporte` (script `documentacion/sql/2026-12-02_reportes_ventas_importe_venta.sql`) |
 

@@ -40,6 +40,8 @@ venta aplicando impuestos por país y descuentos de promoción vigente."-->
 
 ## Lógica de negocio relevante
 
+- `@pTipoReporte = 1` (Importe): suma `ventaImporteVenta` (importe vendido) en la columna `Importe` y en el
+  `ORDER BY`, igual que el Dashboard (`Grafico_ObtenerNuevo`). Hasta #133 sumaba `ventaProductoImporte` (precio de lista).
 - Reglas de validación aplicadas (qué rechaza y con qué código/mensaje de error).
 - Cálculos o transformaciones no obvias (redondeos, impuestos, tipos de cambio).
 - Efectos secundarios (inserta en tabla de auditoría, dispara triggers, envía a cola, etc.).
@@ -73,4 +75,5 @@ venta aplicando impuestos por país y descuentos de promoción vigente."-->
 | Fecha | Autor | Cambio |
 |---|---|---|
 | `2026-09-07` | `script (New-ProcedureDocs.ps1)` | Documentación inicial |
+| `2026-12-02` | `#133` | Modo Importe suma `ventaImporteVenta` en lugar de `ventaProductoImporte` (script `documentacion/sql/2026-12-02_reportes_ventas_importe_venta.sql`) |
 
